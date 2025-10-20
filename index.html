@@ -1,0 +1,291 @@
+    <!-- Onboarding Tour Modal -->
+    <div id="onboardingModal" class="onboarding-modal" style="display:none;">
+        <div class="onboarding-content">
+            <h2>Bem-vindo ao Calculador de Matérias!</h2>
+            <ol>
+                <li><strong>Marque</strong> as disciplinas obrigatórias já cursadas.</li>
+                <li><strong>Adicione</strong> optativas e eletivas conforme seu histórico.</li>
+                <li><strong>Escolha</strong> sua ênfase quando atingir 600–900h de obrigatórias.</li>
+                <li><strong>Acompanhe</strong> seu progresso no topo da página.</li>
+                <li>Use <strong>Exportar JSON</strong> para salvar e <strong>Importar JSON</strong> para restaurar seu planejamento.</li>
+            </ol>
+            <button id="btnFecharOnboarding" class="btn primary" type="button">Começar</button>
+        </div>
+    </div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculador de matérias para o curso de Ciências e Tecnologia (ECT) da UFRN. Acompanhe seu progresso acadêmico, escolha sua ênfase e planeje sua trajetória.">
+    <title>Calculador de Matérias - ECT/UFRN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <span class="logo">📊</span>
+                    <div>
+                        <h1>Calculador de Matérias</h1>
+                        <p class="subtitle">Ciências e Tecnologia • UFRN</p>
+                    </div>
+                </div>
+                <button id="themeToggle" class="btn-icon" aria-label="Alternar tema">
+                    <span class="icon-light">🌙</span>
+                    <span class="icon-dark">☀️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Loader -->
+    <div id="loaderOverlay" class="loader-overlay" style="display:none;">
+        <div class="loader-spinner" aria-label="Carregando..." role="status"></div>
+    </div>
+
+    <!-- Main -->
+    <main class="container">
+        <!-- Aviso -->
+        <div class="alert info">
+            <strong>ℹ️ Importante:</strong> Esta é uma ferramenta de simulação criada para apoiar seu planejamento acadêmico. Não substitui as informações oficiais do SIGAA ou do Projeto Pedagógico do Curso.
+        </div>
+
+        <!-- Resumo de Integralização -->
+        <section class="card">
+            <h2>📈 Resumo de Integralização</h2>
+            <div class="summary-grid" id="summaryArea" aria-live="polite">
+                <div class="summary-item">
+                    <div class="summary-header">
+                        <span>Obrigatórias</span>
+                        <span class="summary-value" id="horasObrigatorias">0 / 1080h</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="barObrigatorias" style="width: 0%"></div>
+                    </div>
+                    <span class="summary-percent" id="percObrigatorias">0%</span>
+                    <div class="summary-remain" id="faltamObrigatorias">Faltam 1080h</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="summary-header">
+                        <span>Optativas</span>
+                        <span class="summary-value" id="horasOptativas">0 / 1200h</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="barOptativas" style="width: 0%"></div>
+                    </div>
+                    <span class="summary-percent" id="percOptativas">0%</span>
+                    <div class="summary-remain" id="faltamOptativas">Faltam 1200h</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="summary-header">
+                        <span>Eletivas (máx. 240h)</span>
+                        <span class="summary-value" id="horasEletivas">0 / 240h</span>
+                    </div>
+                    <div class="progress-bar warning">
+                        <div class="progress-fill" id="barEletivas" style="width: 0%"></div>
+                    </div>
+                    <span class="summary-percent" id="percEletivas">0%</span>
+                    <div class="summary-remain" id="faltamEletivas">Faltam 240h</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="summary-header">
+                        <span>Complementares</span>
+                        <span class="summary-value" id="horasComplementares">0 / 120h</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="barComplementares" style="width: 0%"></div>
+                    </div>
+                    <span class="summary-percent" id="percComplementares">0%</span>
+                    <div class="summary-remain" id="faltamComplementares">Faltam 120h</div>
+                </div>
+            </div>
+
+            <div class="summary-total">
+                <div class="summary-header">
+                    <h3>Integralização Geral</h3>
+                    <span class="summary-value-big" id="horasGeral">0 / 2400h</span>
+                </div>
+                <div class="progress-bar-big">
+                    <div class="progress-fill" id="barGeral" style="width: 0%"></div>
+                </div>
+                <span class="summary-percent-big" id="percGeral">0%</span>
+                <div class="summary-remain" id="faltamGeral">Faltam 2400h</div>
+            </div>
+
+            <!-- Callout Ênfase -->
+            <div id="calloutEnfase" class="alert success" role="status" style="display: none; margin-top: 1.5rem;">
+                <strong>💡 Hora de escolher sua ênfase!</strong> Você já cursou entre 600–900h de obrigatórias. Confira as opções disponíveis na seção "Escolher Ênfase" a seguir.
+            </div>
+
+            <!-- Alertas críticos -->
+            <div id="alertCritical" class="alert warning" role="status" style="display: none; margin-top: 1rem;"></div>
+        </section>
+
+        <!-- Escolher Ênfase -->
+        <section class="card">
+            <h2>🎯 Escolher Ênfase</h2>
+            <p>Selecione sua ênfase após cursar 600–900h de obrigatórias:</p>
+            <select id="selectEnfase" class="select-input">
+                <option value="">Selecione uma ênfase...</option>
+                <optgroup label="Interdisciplinares Direcionadas">
+                    <option value="neuro">Neurociências</option>
+                    <option value="comp">Computação Aplicada</option>
+                    <option value="neg">Negócios Tecnológicos</option>
+                    <option value="aero">Aeroespacial e Astronomia (NOVA)</option>
+                    <option value="sust">Soluções e Tecnologias Sustentáveis (NOVA)</option>
+                </optgroup>
+                <optgroup label="Tecnológicas (preparam para Engenharias)">
+                    <option value="amb">Tecnologia Ambiental → Eng. Ambiental</option>
+                    <option value="bio">Tecnologia Biomédica → Eng. Biomédica</option>
+                    <option value="mat">Tecnologia de Materiais → Eng. de Materiais</option>
+                    <option value="pet">Tecnologia de Petróleo → Eng. de Petróleo</option>
+                    <option value="tel">Tecnologia de Telecomunicações → Eng. de Telecomunicações</option>
+                    <option value="tcomp">Tecnologia da Computação → Eng. da Computação</option>
+                    <option value="mec">Tecnologia Mecânica → Eng. Mecânica</option>
+                    <option value="meca">Tecnologia Mecatrônica → Eng. Mecatrônica</option>
+                </optgroup>
+                <option value="gen">Formação Interdisciplinar Geral (Generalista)</option>
+            </select>
+            <div id="infoEnfase" class="info-box" style="display: none; margin-top: 1rem;"></div>
+        </section>
+
+        <!-- Busca -->
+
+        <!-- Disciplinas Obrigatórias -->
+        <section class="card">
+            <h2>📚 Disciplinas Obrigatórias (1080h) <span id="percObrigatoriasTitulo" class="section-percent">0%</span>
+                <button id="btnDesmarcarObrigatorias" class="btn small btn-compact" type="button" aria-label="Desmarcar todas as obrigatórias" title="Desmarcar todas as obrigatórias">Desmarcar tudo</button>
+                <button id="btnMarcarObrigatorias" class="btn small btn-compact" type="button" aria-label="Marcar todas as obrigatórias" title="Marcar todas as obrigatórias">Marcar tudo</button>
+            </h2>
+            <div id="obrigatoriasContainer"></div>
+        </section>
+
+        <!-- Disciplinas Optativas -->
+        <section class="card">
+            <h2>📖 Disciplinas Optativas (mín. 1200h) <span id="percOptativasTitulo" class="section-percent">0%</span>
+                <button id="btnDesmarcarOptativas" class="btn small btn-compact" type="button" aria-label="Desmarcar todas as optativas" title="Desmarcar todas as optativas">Desmarcar tudo</button>
+                <button id="btnMarcarOptativas" class="btn small btn-compact" type="button" aria-label="Marcar todas as optativas" title="Marcar todas as optativas">Marcar tudo</button>
+            </h2>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
+                <input 
+                    type="text" 
+                    id="searchOptativa" 
+                    class="search-input" 
+                    placeholder="Buscar optativa por código ou nome..."
+                    aria-label="Buscar disciplina optativa"
+                    style="flex:2; min-width:220px;"
+                >
+            </div>
+            <div id="searchEmpty" class="empty-state" style="display: none;">
+                <p>🔍 Nenhuma disciplina encontrada</p>
+                <p class="empty-hint">Tente buscar por código (ex: <strong>ECT3402</strong>, <strong>DCA3505</strong>) ou nome</p>
+            </div>
+            <p>Busque e adicione disciplinas optativas. Use os filtros para facilitar:</p>
+            
+            <!-- Filtros -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Área:</label>
+                    <div class="chips" id="filterArea">
+                        <button class="chip active" data-area="all" aria-pressed="true">Todas</button>
+                        <button class="chip" data-area="Computação" aria-pressed="false">Computação</button>
+                        <button class="chip" data-area="Neurociências">Neurociências</button>
+                        <button class="chip" data-area="Ambiental">Ambiental</button>
+                        <button class="chip" data-area="Mecânica">Mecânica</button>
+                        <button class="chip" data-area="Materiais">Materiais</button>
+                        <button class="chip" data-area="Negócios">Negócios</button>
+                        <button class="chip" data-area="Aeroespacial">Aeroespacial</button>
+                        <button class="chip" data-area="Telecomunicações">Telecom</button>
+                        <button class="chip" data-area="Biomédica">Biomédica</button>
+                        <button class="chip" data-area="Petróleo">Petróleo</button>
+                        <button class="chip" data-area="Geral">Geral</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Carga Horária:</label>
+                    <div class="chips" id="filterCH">
+                        <button class="chip active" data-ch="all" aria-pressed="true">Todas</button>
+                        <button class="chip" data-ch="30" aria-pressed="false">30h</button>
+                        <button class="chip" data-ch="45">45h</button>
+                        <button class="chip" data-ch="54">54h</button>
+                        <button class="chip" data-ch="60">60h</button>
+                        <button class="chip" data-ch="90">90h</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="optativasContainer" class="disciplines-grid"></div>
+            <div id="optativasEmpty" class="empty-state" style="display: none;">
+                <p>Nenhuma disciplina encontrada com os filtros selecionados</p>
+            </div>
+
+            <!-- Adicionar Optativa/Eletiva Manual -->
+            <details class="add-manual">
+                <summary>➕ Adicionar disciplina manualmente</summary>
+                <form id="formAddManual" class="form-inline">
+                    <input type="text" id="inputCodigo" placeholder="Código (ex: ADM0001)" required>
+                    <input type="text" id="inputNome" placeholder="Nome da disciplina" required>
+                    <input type="number" id="inputCH" placeholder="CH (horas)" min="15" max="120" required>
+                    <select id="inputTipo" required>
+                        <option value="">Tipo...</option>
+                        <option value="optativa">Optativa</option>
+                        <option value="eletiva">Eletiva</option>
+                    </select>
+                    <button type="submit" class="btn primary">Adicionar</button>
+                </form>
+            </details>
+
+            <!-- Lista de Optativas/Eletivas Adicionadas -->
+            <div id="listaManuais" style="margin-top: 1.5rem;"></div>
+        </section>
+
+        <!-- Atividades Complementares -->
+        <section class="card">
+            <h2>🏆 Atividades Complementares (mín. 120h)</h2>
+            <div class="form-group">
+                <label for="inputComplementares">Horas cursadas:</label>
+                <input 
+                    type="number" 
+                    id="inputComplementares" 
+                    min="0" 
+                    max="500" 
+                    value="0"
+                    class="input-number"
+                >
+            </div>
+        </section>
+
+        <!-- Relatório Final -->
+        <section class="card" id="relatorioPrintArea">
+            <h2>📊 Relatório de Situação</h2>
+            <div id="relatorioFinal" class="report"></div>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+                <button id="btnExportarJSON" class="btn" type="button" aria-label="Exportar planejamento em JSON" title="Exportar planejamento em JSON">Exportar JSON</button>
+                <label for="inputImportarJSON" class="btn" style="cursor:pointer;">
+                    Importar JSON
+                    <input id="inputImportarJSON" type="file" accept="application/json" style="display:none;" aria-label="Importar planejamento em JSON">
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Calculador de Matérias • ECT/UFRN • 2025</p>
+            <p>Ferramenta não oficial • Dados baseados no SIGAA</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

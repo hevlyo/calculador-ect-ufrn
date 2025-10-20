@@ -1,0 +1,37 @@
+{
+  "1_semestre": [
+    {"codigo": "ECT3101", "nome": "Matemática Básica e Modelagem", "ch": 60},
+    {"codigo": "ECT3102", "nome": "Álgebra Matricial e Vetorial", "ch": 60},
+    {"codigo": "ECT3103", "nome": "Metodologia Científica, Tecnológica e Empreendedora", "ch": 30},
+    {"codigo": "ECT3104", "nome": "Lógica de Programação", "ch": 60},
+    {"codigo": "ECT3105", "nome": "Práticas de Leitura e Escrita I", "ch": 30},
+    {"codigo": "ECT3106", "nome": "Ciência, Tecnologia e Sociedade", "ch": 30},
+    {"codigo": "ECT3107", "nome": "Introdução às Ciências e Tecnologia", "ch": 30}
+  ],
+  "2_semestre": [
+    {"codigo": "ECT3201", "nome": "Linguagem de Programação", "ch": 60},
+    {"codigo": "ECT3202", "nome": "Álgebra Linear", "ch": 60},
+    {"codigo": "ECT3203", "nome": "Ambiente e Desenvolvimento", "ch": 60},
+    {"codigo": "ECT3204", "nome": "Modelagem do Mundo Físico I", "ch": 30},
+    {"codigo": "ECT3205", "nome": "Práticas de Leitura e Escrita II", "ch": 30},
+    {"codigo": "ECT3206", "nome": "Química Geral", "ch": 60},
+    {"codigo": "ECT3207", "nome": "Cálculo Diferencial e Integral I", "ch": 90}
+  ],
+  "3_semestre": [
+    {"codigo": "ECT3301", "nome": "Química Geral Experimental", "ch": 30},
+    {"codigo": "ECT3302", "nome": "Cálculo Diferencial e Integral II", "ch": 60},
+    {"codigo": "ECT3303", "nome": "Fundamentos da Mecânica", "ch": 60},
+    {"codigo": "ECT3306", "nome": "Gestão e Economia da Ciência, Tecnologia e Inovação", "ch": 60},
+    {"codigo": "ECT3307", "nome": "Introdução à Mecânica para Engenharias: Estática", "ch": 30},
+    {"codigo": "ECT3308", "nome": "Ciência, Tecnologia e Sociedade II", "ch": 30}
+  ],
+  "4_semestre": [
+    {"codigo": "ECT3403", "nome": "Modelagem do Mundo Físico II", "ch": 30}
+  ],
+  "5_semestre": [
+    {"codigo": "ECT3304", "nome": "Probabilidade e Estatística", "ch": 60}
+  ],
+  "6_semestre": [
+    {"codigo": "ECT3305", "nome": "Práticas de Leitura em Inglês", "ch": 30}
+  ]
+}
